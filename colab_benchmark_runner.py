@@ -2,7 +2,7 @@
 # Run this in Google Colab for interactive benchmarking with visualizations
 
 # Cell 1: Setup and Package Installation
-!pip install openai matplotlib seaborn plotly pandas numpy scikit-learn tqdm python-dotenv requests nltk
+!pip install openai matplotlib seaborn plotly pandas numpy scikit-learn tqdm python-dotenv requests nltk pyopenssl 'cryptography>=51.0.1,<52' certifi
 
 # Cell 2: Clone Repository and Setup
 !git clone https://github.com/genesis-ai-dev/ebibletools

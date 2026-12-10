@@ -1,5 +1,8 @@
 requests>=2.25.0
 openai>=1.0.0
+pyopenssl>=26.5.1
+cryptography>=51.0.1,<52
+certifi>=2024.8.30
 scikit-learn>=1.0.0
 tqdm>=4.60.0
 numpy>=1.20.0
