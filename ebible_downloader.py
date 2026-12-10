@@ -1,8 +1,37 @@
+import importlib.util
 import os
-import requests
 import random
 import subprocess
-from typing import List, Dict, Optional
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional
+
+import requests
+
+
+def _install_hybrid_tls() -> None:
+    name = "ebibletools_hybrid_tls"
+    existing = sys.modules.get(name)
+    if existing is not None:
+        existing.install()
+        return
+    here = Path(__file__).resolve()
+    for candidate in (here.parent / "hybrid_tls.py", here.parent.parent / "hybrid_tls.py"):
+        if not candidate.is_file():
+            continue
+        spec = importlib.util.spec_from_file_location(name, candidate)
+        if spec is None or spec.loader is None:
+            continue
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+        module.install()
+        return
+    raise ImportError("hybrid_tls.py is not in the ebibletools repository")
+
+
+_install_hybrid_tls()
+
 
 class EBibleDownloader:
     def __init__(self, output_dir=None):
